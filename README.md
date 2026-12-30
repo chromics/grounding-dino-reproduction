@@ -1,10 +1,10 @@
-# Grounding DINO ? Swin-B reproduction
+# Grounding DINO — Swin-B reproduction
 
 Detect objects by describing them in text, then evaluate the same model on all 80 COCO categories. This reproduction uses the official pretrained Swin-B checkpoint and a local PyTorch implementation of its inference path.
 
 **54.4 box AP on COCO val2017** across 5,000 images, with no additional training in this project. The checkpoint includes COCO training data, so this score measures reproduction on COCO and does not establish transfer to unseen categories.
 
-| AP @ IoU 0.50?0.95 | AP50 | AP75 | Small | Medium | Large |
+| AP @ IoU 0.50–0.95 | AP50 | AP75 | Small | Medium | Large |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 54.4 | 71.4 | 59.7 | 37.5 | 58.9 | 69.7 |
 
@@ -12,7 +12,7 @@ The table comes from rescoring 570,726 saved detections against the original val
 
 ## Try a prompt
 
-Use a fresh Python 3.10?3.12 environment. Install a matching PyTorch and torchvision pair for your hardware, then run
+Use a fresh Python 3.10–3.12 environment. Install a matching PyTorch and torchvision pair for your hardware, then run
 
 ```bash
 python -m pip install -r requirements.txt
@@ -32,10 +32,10 @@ Download the [2017 validation images and annotations](https://cocodataset.org/#d
 
 ```text
 data/coco/
-??? annotations/instances_val2017.json
-??? val2017/
-    ??? 000000000139.jpg
-    ??? ...
+├── annotations/instances_val2017.json
+└── val2017/
+    ├── 000000000139.jpg
+    └── ...
 ```
 
 Run a small check first, then the full benchmark from the repository root. A GPU is recommended for the full run.
